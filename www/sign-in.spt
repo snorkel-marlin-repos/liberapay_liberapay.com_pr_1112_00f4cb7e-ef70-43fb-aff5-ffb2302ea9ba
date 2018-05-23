@@ -1,0 +1,37 @@
+from liberapay.exceptions import AuthRequired
+
+[---]
+
+if not user.ANON:
+    response.redirect(request.qs.get('back_to', '/'), trusted_url=False)
+
+title = _("Sign In")
+no_navbar_sign_in = True
+
+[---] text/html
+% extends "templates/base.html"
+
+{% block heading %}{% endblock %}
+
+% block content
+<div class="row"><div class="col-lg-8 col-lg-offset-2">
+    % if state.get('log-in.email-sent-to') or state.get('log-in.carry-on')
+    % include "templates/log-in-form.html"
+    % else
+
+    % if state.get('sign-in.error')
+        <p class="alert alert-danger">{{ state['sign-in.error'] }}</p>
+    % endif
+
+    <h2 class="banderole success">{{ _("Log in") }}</h2>
+    % include "templates/log-in-form.html"
+
+    <h2 class="banderole success">{{ _("Create an account") }}</h2>
+    <form action="" method="POST">
+        % from "templates/sign-up-form.html" import sign_up_form with context
+        {{ sign_up_form(select_currency=True) }}
+    </form>
+
+    % endif
+</div></div>
+% endblock
